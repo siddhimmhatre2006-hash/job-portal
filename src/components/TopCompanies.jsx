@@ -1,22 +1,46 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Building2, BriefcaseBusiness, Code2, Landmark, Megaphone, Palette, Users } from 'lucide-react';
+import googleLogo from '../assets/company-logos/google.svg';
+import amazonLogo from '../assets/company-logos/amazon.svg';
 import './TopCompanies.css';
 import './TopCompaniesMotion.css';
 import useInView from '../hooks/useInView';
 
 const companies = [
-  { name: 'Google', color: '#4285f4', photo: 'photo-1486406146926-c627a92ad1ab', tagline: 'Build helpful technology for people everywhere.', tags: [['Technology', Code2], ['Internet', BriefcaseBusiness]], more: '+1' },
-  { name: 'Microsoft', color: '#0078d4', photo: 'photo-1497366754035-f200968a6e72', tagline: 'Create products and tools that empower others.', tags: [['Technology', Code2], ['Cloud', BriefcaseBusiness]], more: '+1' },
-  { name: 'Amazon', color: '#232f3e', photo: 'photo-1497366216548-37526070297c', tagline: 'Invent and make everyday experiences better.', tags: [['E-commerce', BriefcaseBusiness], ['Cloud', Code2]], more: '+1' },
-  { name: 'Infosys', color: '#007cc3', photo: 'photo-1497366811353-6870744d04b2', tagline: 'Help businesses navigate digital change.', tags: [['IT Services', Code2], ['Consulting', Users]], more: '+1' },
-  { name: 'TCS', color: '#4d4dff', photo: 'photo-1486406146926-c627a92ad1ab', tagline: 'Work on technology that helps organizations grow.', tags: [['IT Services', Code2], ['Consulting', Users]], more: '+1' },
-  { name: 'Accenture', color: '#a100ff', photo: 'photo-1497366754035-f200968a6e72', tagline: 'Shape the future of business and technology.', tags: [['Consulting', Users], ['Technology', Code2]], more: '+1' },
-  { name: 'Deloitte', color: '#176b45', photo: 'photo-1497366216548-37526070297c', tagline: 'Bring ideas and expertise to complex challenges.', tags: [['Consulting', Users], ['Finance', Landmark]], more: '+1' },
-  { name: 'Goldman Sachs', color: '#6e9bc5', photo: 'photo-1497366811353-6870744d04b2', tagline: 'Explore careers across global financial services.', tags: [['Finance', Landmark], ['Technology', Code2]], more: '+1' },
-  { name: 'Wipro', color: '#5f2da8', photo: 'photo-1486406146926-c627a92ad1ab', tagline: 'Solve business challenges with technology and design.', tags: [['IT Services', Code2], ['Design', Palette]], more: '+1' },
-  { name: 'IBM', color: '#1261fe', photo: 'photo-1497366754035-f200968a6e72', tagline: 'Build expertise in technology, research, and services.', tags: [['Technology', Code2], ['Research', BriefcaseBusiness]], more: '+1' },
+  { name: 'Google', logo: 'google', color: '#4285f4', photo: 'photo-1486406146926-c627a92ad1ab', tagline: 'Build helpful technology for people everywhere.', tags: [['Technology', Code2], ['Internet', BriefcaseBusiness]], more: '+1' },
+  { name: 'Microsoft', logo: 'microsoft', color: '#0078d4', photo: 'photo-1497366754035-f200968a6e72', tagline: 'Create products and tools that empower others.', tags: [['Technology', Code2], ['Cloud', BriefcaseBusiness]], more: '+1' },
+  { name: 'Amazon', logo: 'amazon', color: '#232f3e', photo: 'photo-1497366216548-37526070297c', tagline: 'Invent and make everyday experiences better.', tags: [['E-commerce', BriefcaseBusiness], ['Cloud', Code2]], more: '+1' },
+  { name: 'Infosys', logo: 'infosys', color: '#007cc3', photo: 'photo-1497366811353-6870744d04b2', tagline: 'Help businesses navigate digital change.', tags: [['IT Services', Code2], ['Consulting', Users]], more: '+1' },
+  { name: 'TCS', logo: 'tcs', color: '#4d4dff', photo: 'photo-1486406146926-c627a92ad1ab', tagline: 'Work on technology that helps organizations grow.', tags: [['IT Services', Code2], ['Consulting', Users]], more: '+1' },
+  { name: 'Accenture', logo: 'accenture', color: '#a100ff', photo: 'photo-1497366754035-f200968a6e72', tagline: 'Shape the future of business and technology.', tags: [['Consulting', Users], ['Technology', Code2]], more: '+1' },
+  { name: 'Deloitte', logo: 'deloitte', color: '#176b45', photo: 'photo-1497366216548-37526070297c', tagline: 'Bring ideas and expertise to complex challenges.', tags: [['Consulting', Users], ['Finance', Landmark]], more: '+1' },
+  { name: 'Goldman Sachs', logo: 'goldmansachs', color: '#6e9bc5', photo: 'photo-1497366811353-6870744d04b2', tagline: 'Explore careers across global financial services.', tags: [['Finance', Landmark], ['Technology', Code2]], more: '+1' },
+  { name: 'Wipro', logo: 'wipro', color: '#5f2da8', photo: 'photo-1486406146926-c627a92ad1ab', tagline: 'Solve business challenges with technology and design.', tags: [['IT Services', Code2], ['Design', Palette]], more: '+1' },
+  { name: 'IBM', logo: 'ibm', color: '#1261fe', photo: 'photo-1497366754035-f200968a6e72', tagline: 'Build expertise in technology, research, and services.', tags: [['Technology', Code2], ['Research', BriefcaseBusiness]], more: '+1' },
+  { name: 'Apple', logo: 'apple', color: '#111111', photo: 'photo-1486406146926-c627a92ad1ab', tagline: 'Create products that enrich people’s everyday lives.', tags: [['Technology', Code2], ['Consumer products', BriefcaseBusiness]], more: '+1' },
+  { name: 'Adobe', logo: 'adobe', color: '#ff0000', photo: 'photo-1497366754035-f200968a6e72', tagline: 'Build tools that help everyone create digital experiences.', tags: [['Technology', Code2], ['Design', Palette]], more: '+1' },
+  { name: 'Meta', logo: 'meta', color: '#0866ff', photo: 'photo-1497366216548-37526070297c', tagline: 'Help people connect and build communities.', tags: [['Technology', Code2], ['Social media', Users]], more: '+1' },
 ];
+
+function CompanyLogo({ company }) {
+  const [source, setSource] = useState(0);
+  const domains = {
+    Google: 'google.com', Microsoft: 'microsoft.com', Amazon: 'amazon.com', Infosys: 'infosys.com',
+    TCS: 'tcs.com', Accenture: 'accenture.com', Deloitte: 'deloitte.com', 'Goldman Sachs': 'goldmansachs.com',
+    Wipro: 'wipro.com', IBM: 'ibm.com', Apple: 'apple.com', Adobe: 'adobe.com', Meta: 'meta.com',
+  };
+  const simpleIconUrl = `https://cdn.simpleicons.org/${company.logo}/${company.color.slice(1)}`;
+  const faviconUrl = `https://www.google.com/s2/favicons?domain=${domains[company.name]}&sz=128`;
+  const localLogo = company.name === 'Google' ? googleLogo : company.name === 'Amazon' ? amazonLogo : null;
+  const logoSources = localLogo ? [localLogo, simpleIconUrl, faviconUrl] : [simpleIconUrl, faviconUrl];
+
+  return <span className={`top-company-wordmark${company.name === 'Google' ? ' top-company-wordmark-google' : ''}`}>
+    {source >= logoSources.length
+      ? <span className="top-company-logo-fallback">{company.name}</span>
+      : <img src={logoSources[source]} alt={`${company.name} logo`} loading="lazy" onError={() => setSource(current => current + 1)} />}
+  </span>;
+}
 
 export default function TopCompanies() {
   const trackRef = useRef(null);
@@ -85,7 +109,7 @@ export default function TopCompanies() {
   return <section ref={sectionRef} className={`top-companies-section${sectionVisible ? ' is-visible' : ''}`} aria-labelledby="top-companies-title">
     <div className="top-companies-heading">
       <span className="top-companies-kicker"><span aria-hidden="true">✦</span> Find your people</span>
-      <h2 id="top-companies-title">Top <span>Companies</span> to Work At</h2>
+      <h2 id="top-companies-title">Top <span className="cc-heading-highlight">Companies</span> to Work At</h2>
       <p>Explore well-known teams with opportunities across India.</p>
     </div>
     <div className="top-companies-carousel">
@@ -94,7 +118,7 @@ export default function TopCompanies() {
         {companies.map((company, index) => <Link className={`top-company-card${visibleCards.has(index) ? ' is-visible' : ''}`} style={{ '--company-index': index }} key={company.name} to={`/jobs?q=${encodeURIComponent(company.name)}`} aria-label={`Browse jobs at ${company.name}`}>
           <div className="top-company-photo" style={{ '--office-image': `url(https://images.unsplash.com/${company.photo}?auto=format&fit=crop&w=760&q=80)` }} role="img" aria-label="Representative modern office building" />
           <div className="top-company-content">
-            <span className="top-company-wordmark" style={{ '--company-color': company.color }}>{company.name}</span>
+            <CompanyLogo company={company}/>
             <p className="top-company-tagline">{company.tagline}</p>
             <div className="top-company-tags">{company.tags.map(([label, Icon]) => <span className="top-company-tag" key={label}><Icon size={12}/>{label}</span>)}<span className="top-company-more">{company.more}</span></div>
             <div className="top-company-link">Explore company jobs <ArrowRight size={14}/></div>

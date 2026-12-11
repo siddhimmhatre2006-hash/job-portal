@@ -447,3 +447,12 @@
   .cc-site .cc-about-point-label{font-size:13px}
   .cc-site .cc-about::after{left:-90px}
 }
+
+/* Shared blue heading accents reveal as each landing page section enters view. */
+.cc-site .cc-heading-highlight{position:relative;top:0;color:var(--blue);font-weight:800;transition:color .72s ease,top .62s cubic-bezier(.2,.75,.25,1)}
+.cc-site .cc-heading-reveal:not(.is-visible) .cc-heading-highlight,.cc-site .top-companies-section:not(.is-visible) .cc-heading-highlight{top:7px;color:inherit}
+.cc-site .cc-heading-reveal.is-visible .cc-heading-highlight,.cc-site .top-companies-section.is-visible .cc-heading-highlight{top:0;color:var(--blue)}
+.cc-site .cc-features .cc-feature-subtitle{color:var(--ink)}
+.cc-site .cc-cta .cc-heading-highlight{color:#dce7ff}
+.cc-site .cc-heading-reveal:not(.is-visible) .cc-cta .cc-heading-highlight{color:#fff}
+@media(prefers-reduced-motion:reduce){.cc-site .cc-heading-highlight{top:0!important;transition:none!important}.cc-site .cc-heading-reveal:not(.is-visible) .cc-heading-highlight,.cc-site .top-companies-section:not(.is-visible) .cc-heading-highlight{color:var(--blue)}.cc-site .cc-cta .cc-heading-highlight{color:#dce7ff}}

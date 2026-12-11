@@ -33,3 +33,6 @@
   .top-companies-track .top-company-card:hover{transform:none}
   .top-company-link svg,.top-company-card:hover .top-company-link svg{transition:none;transform:none}
 }
+
+.top-company-card:hover .top-company-wordmark img{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){.top-company-wordmark img,.top-company-card:hover .top-company-wordmark img{transition:none;transform:none}}

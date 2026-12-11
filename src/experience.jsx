@@ -73,12 +73,13 @@ const trendingRoles = [
 
 function TrendingRoles() {
   const [touchPaused, setTouchPaused] = useState(false);
+  const [headingRef, headingVisible] = useInView({ threshold: 0.15 });
   const rows = [trendingRoles.slice(0, 6), trendingRoles.slice(6), [...trendingRoles.slice(2, 8)]];
   const pauseOnTouch = event => { if (event.pointerType === 'touch') setTouchPaused(true); };
   const resumeTouch = event => { if (event.pointerType === 'touch') setTouchPaused(false); };
 
-  return <section className={`cc-trending${touchPaused ? ' is-touch-paused' : ''}`} aria-labelledby="trending-title">
-    <div className="cc-trending-heading"><span className="cc-eyebrow">Explore what’s in demand</span><h2 id="trending-title">Trending Job Roles</h2><p>Popular career paths, with sample opening counts.</p></div>
+  return <section ref={headingRef} className={`cc-trending cc-heading-reveal${headingVisible ? ' is-visible' : ''}${touchPaused ? ' is-touch-paused' : ''}`} aria-labelledby="trending-title">
+    <div className="cc-trending-heading"><span className="cc-eyebrow">Explore what’s in demand</span><h2 id="trending-title">Trending <span className="cc-heading-highlight">Job Roles</span></h2><p>Popular career paths, with sample opening counts.</p></div>
     <div className="cc-marquee" onPointerDown={pauseOnTouch} onPointerUp={resumeTouch} onPointerCancel={resumeTouch}>
       {rows.map((row, rowIndex) => <div className={`cc-marquee-window cc-marquee-row-${rowIndex + 1}`} key={rowIndex}>
         <div className="cc-marquee-track">
@@ -115,13 +116,14 @@ function FeatureShowcase() {
 
 export function AboutSection() {
   const reduceAboutMotion = useReducedMotion();
+  const [aboutRef, aboutVisible] = useInView({ threshold: 0.2 });
   const aboutItemMotion = reduceAboutMotion ? reducedAboutVariants : undefined;
   const aboutContainerMotion = reduceAboutMotion ? reducedAboutContainerVariants : undefined;
 
-  return <motion.section className="cc-section cc-about" id="about" variants={aboutSectionVariants} initial={reduceAboutMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.25 }}>
+  return <motion.section ref={aboutRef} className={`cc-section cc-about cc-heading-reveal${aboutVisible ? ' is-visible' : ''}`} id="about" variants={aboutSectionVariants} initial={reduceAboutMotion ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.25 }}>
     <motion.div className="cc-section-heading" variants={aboutContainerMotion || aboutTextVariants}>
       <motion.span className="cc-eyebrow" variants={aboutItemMotion || aboutLabelVariants}>About CareerConnect</motion.span>
-      <motion.h2 variants={aboutItemMotion || aboutHeadingVariants}>Recruitment that feels more connected.</motion.h2>
+      <motion.h2 variants={aboutItemMotion || aboutHeadingVariants}>Recruitment that feels <span className="cc-heading-highlight">more connected.</span></motion.h2>
       <motion.p variants={aboutItemMotion || aboutDescriptionVariants}>CareerConnect is designed to simplify recruitment by bringing job seekers and employers together through one clear platform.</motion.p>
     </motion.div>
     <motion.div className="cc-about-points" variants={aboutContainerMotion || aboutPointsVariants}>
@@ -180,9 +182,9 @@ export function LandingPage() {
       <TopCompanies/>
       <TrendingRoles/>
       <AboutSection/>
-      <section ref={featuresRef} className={`cc-section cc-features cc-feature-reveal${featuresVisible ? ' is-visible' : ''}`} id="features"><div className="cc-section-heading"><span className="cc-eyebrow">EXPLORE CAREER TOOLS</span><h2>Everything in One Place</h2><p className="cc-feature-subtitle">Tools for Your Next Career Move</p><p>Helpful features keep candidates and hiring teams moving forward.</p></div><FeatureShowcase/></section>
-      <section ref={howRef} className={`cc-section cc-how cc-scroll-reveal${howVisible ? ' is-visible' : ''}`} id="how"><div className="cc-section-heading"><span className="cc-eyebrow">How it works</span><h2>Simple steps. Better momentum.</h2></div><div className="cc-how-grid"><article><small>FOR CANDIDATES</small><h3>Your next role, step by step</h3><ol><li><b>01</b><span>Create your account</span></li><li><b>02</b><span>Explore and apply for jobs</span></li><li><b>03</b><span>Track your applications</span></li></ol></article><article><small>FOR RECRUITERS</small><h3>Build your team with confidence</h3><ol><li><b>01</b><span>Create a recruiter account</span></li><li><b>02</b><span>Post job opportunities</span></li><li><b>03</b><span>Manage candidates and applications</span></li></ol></article></div></section>
-      <section ref={ctaRef} className={`cc-cta cc-scroll-reveal${ctaVisible ? ' is-visible' : ''}`}><div><span className="cc-eyebrow">Your next chapter can start today</span><h2>Your Next Career Move Starts Here</h2><p>Join CareerConnect and make your next opportunity easier to find.</p></div><Link className="cc-button cc-button-white" to="/auth?mode=signup">Join CareerConnect <ArrowRight size={16}/></Link></section>
+      <section ref={featuresRef} className={`cc-section cc-features cc-feature-reveal cc-heading-reveal${featuresVisible ? ' is-visible' : ''}`} id="features"><div className="cc-section-heading"><span className="cc-eyebrow">EXPLORE CAREER TOOLS</span><h2>Everything in <span className="cc-heading-highlight">One Place</span></h2><p className="cc-feature-subtitle">Tools for Your Next <span className="cc-heading-highlight">Career Move</span></p><p>Helpful features keep candidates and hiring teams moving forward.</p></div><FeatureShowcase/></section>
+      <section ref={howRef} className={`cc-section cc-how cc-scroll-reveal cc-heading-reveal${howVisible ? ' is-visible' : ''}`} id="how"><div className="cc-section-heading"><span className="cc-eyebrow">How it works</span><h2>Simple steps. <span className="cc-heading-highlight">Better momentum.</span></h2></div><div className="cc-how-grid"><article><small>FOR CANDIDATES</small><h3>Your next role, step by step</h3><ol><li><b>01</b><span>Create your account</span></li><li><b>02</b><span>Explore and apply for jobs</span></li><li><b>03</b><span>Track your applications</span></li></ol></article><article><small>FOR RECRUITERS</small><h3>Build your team with confidence</h3><ol><li><b>01</b><span>Create a recruiter account</span></li><li><b>02</b><span>Post job opportunities</span></li><li><b>03</b><span>Manage candidates and applications</span></li></ol></article></div></section>
+      <section ref={ctaRef} className={`cc-cta cc-scroll-reveal cc-heading-reveal${ctaVisible ? ' is-visible' : ''}`}><div><span className="cc-eyebrow">Your next chapter can start today</span><h2>Your Next <span className="cc-heading-highlight">Career Move</span> Starts Here</h2><p>Join CareerConnect and make your next opportunity easier to find.</p></div><Link className="cc-button cc-button-white" to="/auth?mode=signup">Join CareerConnect <ArrowRight size={16}/></Link></section>
     </main><footer className="cc-footer" id="contact"><div className="cc-footer-main"><div><Link to="/" className="cc-brand"><span><BriefcaseBusiness size={19}/></span>CareerConnect</Link><p>A thoughtful place to discover work and connect great teams.</p></div><div><b>Explore</b><a href="#about">About</a><a href="#features">Features</a><Link to="/jobs">Browse jobs</Link></div><div><b>Get in touch</b><a href="mailto:hello@careerconnect.example">hello@careerconnect.example</a><span>Social links coming soon</span></div></div><div className="cc-footer-bottom">© 2026 CareerConnect · Demo platform</div></footer>
   </div>;
 }
