@@ -27,3 +27,33 @@
   .cc-how.cc-scroll-reveal.is-visible .cc-how-grid article:hover,.cc-how-grid li:hover,.cc-how-grid li:hover b{transform:none;box-shadow:none}
   .cc-how.cc-scroll-reveal.is-visible .cc-how-grid li:nth-child(2){animation:none;background:#f5f8ff}
 }
+
+.cc-site .cc-how{width:100%;max-width:none;margin-inline:auto;padding:clamp(76px,8vw,108px) max(calc((100vw - 1260px)/2),clamp(24px,5vw,76px))}
+.cc-site .cc-how .cc-section-heading{max-width:880px;margin:0 auto 38px;text-align:center}
+.cc-site .cc-how .cc-section-heading h2{font-size:clamp(38px,4.6vw,52px);line-height:1.12;letter-spacing:-1.8px}
+.cc-site .cc-how-grid{width:100%;max-width:1260px;margin:0 auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3vw,38px);align-items:stretch}
+.cc-site .cc-how-grid article{min-height:390px;padding:clamp(28px,3vw,42px);border-radius:20px;box-shadow:0 18px 48px #203b650d}
+.cc-site .cc-how-grid article>small{font-size:11px;letter-spacing:1.15px}
+.cc-site .cc-how-grid h3{font-size:clamp(21px,2vw,25px);line-height:1.35;margin:12px 0 24px}
+.cc-site .cc-how-grid ol{position:relative;isolation:isolate;padding:0;margin:0}
+.cc-site .cc-how-grid ol::before{left:23px;top:24px;bottom:24px;width:2px;background:linear-gradient(180deg,#3268df,#a9c2ff);transform:scaleY(var(--how-progress,0));transform-origin:top;transition:none}
+.cc-site .cc-how.cc-scroll-reveal.is-visible .cc-how-grid ol::before{transform:scaleY(var(--how-progress,0))}
+.cc-site .cc-how-grid ol::after{display:none}
+.cc-site .cc-how-grid li{min-height:78px;gap:14px;padding:14px 4px;border-top-color:#edf1f8;border-radius:10px;font-size:16px;line-height:1.45}
+.cc-site .cc-how-grid li b{width:48px;height:48px;flex:0 0 48px;font-size:14px;font-weight:800;color:#3268df;background:#edf3ff;box-shadow:0 0 0 1px #dce7ff}
+.cc-site .cc-how-grid li .cc-how-step-icon{box-sizing:content-box;width:22px;height:22px;flex:0 0 22px;padding:10px;border-radius:12px;color:#3268df;background:#f3f6fd}
+.cc-site .cc-how-grid li span{color:#485870;font-weight:600}
+.cc-site .cc-how-grid li:nth-child(2){background:none;background-size:auto;animation:none}
+.cc-site .cc-how-grid li:nth-child(2)::after{display:none}
+.cc-site .cc-how-grid li b{animation:none}
+.cc-site .cc-how-grid li:hover b{color:#3268df;background:#e7efff;box-shadow:0 0 0 5px #3268df18}
+.cc-site .cc-how[data-active-step="1"] .cc-how-grid li:nth-child(1) b,.cc-site .cc-how[data-active-step="2"] .cc-how-grid li:nth-child(2) b,.cc-site .cc-how[data-active-step="3"] .cc-how-grid li:nth-child(3) b{color:#fff;background:#3268df;box-shadow:0 0 0 6px #3268df20,0 5px 16px #3268df35;animation:cc-how-active-pulse 2.8s ease-in-out infinite}
+@keyframes cc-how-active-pulse{0%,100%{box-shadow:0 0 0 4px #3268df15,0 5px 16px #3268df28}50%{box-shadow:0 0 0 8px #3268df1a,0 7px 20px #3268df38}}
+@media(max-width:760px){.cc-site .cc-how{padding:64px 24px}.cc-site .cc-how .cc-section-heading{margin-bottom:28px}.cc-site .cc-how .cc-section-heading h2{font-size:clamp(32px,6vw,42px)}.cc-site .cc-how-grid{grid-template-columns:minmax(0,1fr);max-width:620px;gap:18px}.cc-site .cc-how-grid article{min-height:0;padding:28px}}
+@media(max-width:480px){.cc-site .cc-how{padding:54px 18px}.cc-site .cc-how-grid article{padding:22px 18px}.cc-site .cc-how-grid li{min-height:70px;gap:9px;padding:12px 2px;font-size:14px}.cc-site .cc-how-grid li b{width:42px;height:42px;flex-basis:42px;font-size:12px}.cc-site .cc-how-grid ol::before{left:20px;top:21px;bottom:21px}.cc-site .cc-how-grid li .cc-how-step-icon{width:19px;height:19px;flex-basis:19px;padding:8px}}
+@media(prefers-reduced-motion:reduce){.cc-site .cc-how-grid article,.cc-site .cc-how-grid article::before,.cc-site .cc-how-grid ol::before,.cc-site .cc-how-grid li,.cc-site .cc-how-grid li b,.cc-site .cc-how-grid li .cc-how-step-icon{transition:none;animation:none}.cc-site .cc-how-grid ol::before{transform:scaleY(1)}.cc-site .cc-how-grid li:hover b{transform:none}.cc-site .cc-how[data-active-step] .cc-how-grid li b{animation:none}}
+.cc-site .cc-how-grid ol::before{left:28px;top:39px;bottom:39px}
+.cc-site .cc-how.cc-scroll-reveal.is-visible .cc-how-grid li:nth-child(2){background:none;animation:none}
+.cc-site .cc-how-grid li:nth-child(2) b{animation:none}
+@media(max-width:960px){.cc-site .cc-how-grid{grid-template-columns:minmax(0,1fr);max-width:680px;gap:20px}}
+@media(max-width:480px){.cc-site .cc-how-grid ol::before{left:23px;top:33px;bottom:33px}}

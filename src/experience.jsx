@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, Banknote, Bell, Bookmark, BriefcaseBusiness, Building2, CheckCircle2, ClipboardList, Cloud, Code2, Compass, Eye, EyeOff, FileText, Landmark, Lightbulb, LogOut, MapPin, Megaphone, Palette, Search, ShieldCheck, Sparkles, Target, UserRoundCheck, Users, ChartNoAxesCombined } from 'lucide-react';
+import { ArrowRight, Banknote, Bell, Bookmark, BriefcaseBusiness, Building2, CheckCircle2, ClipboardCheck, ClipboardList, Cloud, Code2, Compass, Eye, EyeOff, FileText, Landmark, Lightbulb, LogOut, MapPin, Megaphone, Palette, Search, ShieldCheck, Sparkles, Target, UserPlus, UserRoundCheck, Users, ChartNoAxesCombined } from 'lucide-react';
 import { jobs } from './data';
 import { authService } from './services/authService';
 import TopCompanies from './components/TopCompanies';
@@ -169,10 +169,53 @@ function LandingStats() {
   </section>;
 }
 
+const candidateSteps = [
+  [UserPlus, 'Create your account'],
+  [Search, 'Explore and apply for jobs'],
+  [ClipboardCheck, 'Track your applications'],
+];
+
+const recruiterSteps = [
+  [Building2, 'Create a recruiter account'],
+  [BriefcaseBusiness, 'Post job opportunities'],
+  [Users, 'Manage candidates and applications'],
+];
+
+function HowSteps({ steps }) {
+  return <ol>{steps.map(([Icon, label], index) => <li key={label}>
+    <b>{`0${index + 1}`}</b><Icon className="cc-how-step-icon" size={19} aria-hidden="true"/><span>{label}</span>
+  </li>)}</ol>;
+}
+
 export function LandingPage() {
   const [featuresRef, featuresVisible] = useInView();
   const [howRef, howVisible] = useInView();
+  const howSectionRef = useRef(null);
   const [ctaRef, ctaVisible] = useInView({ threshold: 0.25 });
+
+  useEffect(() => {
+    const section = howSectionRef.current;
+    if (!section) return undefined;
+    const updateProgress = () => {
+      const rect = section.getBoundingClientRect();
+      const range = window.innerHeight + rect.height;
+      const progress = Math.max(0, Math.min(1, (window.innerHeight - rect.top) / range));
+      section.style.setProperty('--how-progress', progress);
+      section.dataset.activeStep = String(Math.min(3, Math.max(1, Math.ceil(progress * 3))));
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, []);
+
+  const setHowSectionRef = node => {
+    howSectionRef.current = node;
+    howRef.current = node;
+  };
 
   return <div className="cc-site">
     <header className="cc-nav"><Link to="/" className="cc-brand"><span><BriefcaseBusiness size={19}/></span>CareerConnect</Link><nav><a href="#about">About</a><a href="#features">Features</a><a href="#how">How It Works</a><a href="#contact">Contact</a></nav><div><Link className="cc-login" to="/auth">Login</Link><Link className="cc-button" to="/auth?mode=signup">Get Started <ArrowRight size={16}/></Link></div></header>
@@ -183,7 +226,7 @@ export function LandingPage() {
       <TrendingRoles/>
       <AboutSection/>
       <section ref={featuresRef} className={`cc-section cc-features cc-feature-reveal cc-heading-reveal${featuresVisible ? ' is-visible' : ''}`} id="features"><div className="cc-section-heading"><span className="cc-eyebrow">EXPLORE CAREER TOOLS</span><h2>Everything in <span className="cc-heading-highlight">One Place</span></h2><p className="cc-feature-subtitle">Tools for Your Next <span className="cc-heading-highlight">Career Move</span></p><p>Helpful features keep candidates and hiring teams moving forward.</p></div><FeatureShowcase/></section>
-      <section ref={howRef} className={`cc-section cc-how cc-scroll-reveal cc-heading-reveal${howVisible ? ' is-visible' : ''}`} id="how"><div className="cc-section-heading"><span className="cc-eyebrow">How it works</span><h2>Simple steps. <span className="cc-heading-highlight">Better momentum.</span></h2></div><div className="cc-how-grid"><article><small>FOR CANDIDATES</small><h3>Your next role, step by step</h3><ol><li><b>01</b><span>Create your account</span></li><li><b>02</b><span>Explore and apply for jobs</span></li><li><b>03</b><span>Track your applications</span></li></ol></article><article><small>FOR RECRUITERS</small><h3>Build your team with confidence</h3><ol><li><b>01</b><span>Create a recruiter account</span></li><li><b>02</b><span>Post job opportunities</span></li><li><b>03</b><span>Manage candidates and applications</span></li></ol></article></div></section>
+      <section ref={setHowSectionRef} className={`cc-section cc-how cc-scroll-reveal cc-heading-reveal${howVisible ? ' is-visible' : ''}`} id="how"><div className="cc-section-heading"><span className="cc-eyebrow">How it works</span><h2>Simple steps. <span className="cc-heading-highlight">Better momentum.</span></h2></div><div className="cc-how-grid"><article><small>FOR CANDIDATES</small><h3>Your next role, step by step</h3><HowSteps steps={candidateSteps}/></article><article><small>FOR RECRUITERS</small><h3>Build your team with confidence</h3><HowSteps steps={recruiterSteps}/></article></div></section>
       <section ref={ctaRef} className={`cc-cta cc-scroll-reveal cc-heading-reveal${ctaVisible ? ' is-visible' : ''}`}><div><span className="cc-eyebrow">Your next chapter can start today</span><h2>Your Next <span className="cc-heading-highlight">Career Move</span> Starts Here</h2><p>Join CareerConnect and make your next opportunity easier to find.</p></div><Link className="cc-button cc-button-white" to="/auth?mode=signup">Join CareerConnect <ArrowRight size={16}/></Link></section>
     </main><footer className="cc-footer" id="contact"><div className="cc-footer-main"><div><Link to="/" className="cc-brand"><span><BriefcaseBusiness size={19}/></span>CareerConnect</Link><p>A thoughtful place to discover work and connect great teams.</p></div><div><b>Explore</b><a href="#about">About</a><a href="#features">Features</a><Link to="/jobs">Browse jobs</Link></div><div><b>Get in touch</b><a href="mailto:hello@careerconnect.example">hello@careerconnect.example</a><span>Social links coming soon</span></div></div><div className="cc-footer-bottom">© 2026 CareerConnect · Demo platform</div></footer>
   </div>;
